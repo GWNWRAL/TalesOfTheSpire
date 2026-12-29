@@ -81,6 +81,7 @@ func _initialize() -> void:
 	if args[0] in ["slice","emblems","equipment","spirits"]:
 		save_badges(args[1])
 	if args[0] in ["slice","emblems","equipment","spirits"]:
+		save(ROOT+"events/rope_dancer.png",cover(Image.load_from_file(args[1].path_join("rope_event.png")),Vector2i(2560,1200)))
 		var cards := Image.load_from_file(args[1].path_join("cards70.png"))
 		var names := ["gust","loot_hat","loot_red_cloth","loot_saddle","loot_storm","loot_tongs"]
 		for i in names.size():

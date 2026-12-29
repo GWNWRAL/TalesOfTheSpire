@@ -1,0 +1,13 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://village_art/landscapes/square.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://village_art/landscapes/battle_wild.png" id="2"]
+[ext_resource type="Shader" path="res://village_art/landscapes/battle_weather.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="Weather"]
+shader = ExtResource("3")
+shader_parameter/wheat = false
+
+[node name="VillageWoods" instance=ExtResource("1")]
+texture = ExtResource("2")
+material = SubResource("Weather")

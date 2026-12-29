@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://village_art/landscapes/square.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://village_art/landscapes/battle_mill.png" id="2"]
+
+[node name="VillageMillYard" instance=ExtResource("1")]
+texture = ExtResource("2")

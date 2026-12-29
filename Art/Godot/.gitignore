@@ -1,0 +1,4 @@
+.godot/
+village_art/**/*.png
+village_art/**/*.import
+*.uid

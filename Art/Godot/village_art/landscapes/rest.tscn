@@ -1,0 +1,79 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://village_art/landscapes/rest.png" id="1"]
+
+[sub_resource type="Gradient" id="Gradient_embers"]
+offsets = PackedFloat32Array(0, 0.27, 1)
+colors = PackedColorArray(1, 0.68, 0.26, 0.46, 0.94, 0.32, 0.11, 0.22, 0.75, 0.15, 0.05, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_embers"]
+gradient = SubResource("Gradient_embers")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="Material_embers"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RestSiteLighting:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.65]}
+
+[sub_resource type="Animation" id="Animation_flicker"]
+resource_name = "embers"
+length = 2.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RestSiteLighting:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.33, 0.64, 0.86, 1.32, 1.75, 2.1), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1), "update": 0, "values": [0.65, 0.42, 0.83, 0.58, 0.91, 0.55, 0.65]}
+
+[sub_resource type="AnimationLibrary" id="Library_embers"]
+_data = {&"RESET": SubResource("Animation_reset"), &"embers": SubResource("Animation_flicker")}
+
+[node name="VillageRestSite" type="Control"]
+layout_mode = 3
+offset_left = -448.4
+offset_top = -182.0
+offset_right = 2316.4
+offset_bottom = 1114.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="RestSiteLighting" type="TextureRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("Material_embers")
+layout_mode = 1
+anchor_left = 0.33
+anchor_top = 0.5
+anchor_right = 0.67
+anchor_bottom = 0.95
+mouse_filter = 2
+texture = SubResource("Texture_embers")
+expand_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Library_embers")}
+autoplay = "embers"

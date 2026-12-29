@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>VillageAct</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Sts2Dir Condition="'$(Sts2Dir)' == ''">D:/apps/steam/steamapps/common/Slay the Spire 2</Sts2Dir>
+    <BaseLibDir Condition="'$(BaseLibDir)' == ''">$(Sts2Dir)/../../workshop/content/2868840/3737335127/BaseLib</BaseLibDir>
+    <GameAssemblies>$(Sts2Dir)/data_sts2_windows_x86_64</GameAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="sts2" HintPath="$(GameAssemblies)/sts2.dll" Private="false" />
+    <Reference Include="GodotSharp" HintPath="$(GameAssemblies)/GodotSharp.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(GameAssemblies)/0Harmony.dll" Private="false" />
+    <Reference Include="BaseLib" HintPath="$(BaseLibDir)/BaseLib.dll" Private="false" />
+    <None Update="TalesOfTheSpire.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
+

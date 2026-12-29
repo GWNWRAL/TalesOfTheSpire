@@ -267,19 +267,19 @@ public sealed class VillageEvilWindmillEncounter : VillageBossEncounter
 
 public sealed class VillageLonePoacher : VillageWeakEncounter
 {
-    protected override string EncounterTitle => "盗猎者";
+    protected override string EncounterTitle => "盗贼先锋";
     protected override IReadOnlyList<MonsterModel> Formation => [ModelDb.Monster<VillagePoacher>()];
 }
 
 public sealed class VillagePoacherThief : VillageEncounter
 {
-    protected override string EncounterTitle => "盗猎者与盗贼";
+    protected override string EncounterTitle => "盗贼先锋与盗贼";
     protected override IReadOnlyList<MonsterModel> Formation => [ModelDb.Monster<VillagePoacher>(), Thief];
 }
 
 public sealed class VillagePoacherHaystack : VillagePairedHaystacks
 {
-    protected override string EncounterTitle => "盗猎者与两座大干草堆";
+    protected override string EncounterTitle => "盗贼先锋与两座大干草堆";
     protected override IReadOnlyList<MonsterModel> Formation =>
         [ModelDb.Monster<VillagePoacher>(), ModelDb.Monster<VillageLargeHaystack>(), ModelDb.Monster<VillageLargeHaystack>()];
 }

@@ -20,7 +20,7 @@ public sealed class VillagePoacher : VillageMonster
     public override int MinInitialHp => ToughHp(41, 50);
     public override int MaxInitialHp => ToughHp(44, 53);
     public override List<(string, string)> Localization =>
-        [("name", "盗猎者"), ("moves.OPENING.title", "火把"), ("moves.TORCH.title", "火把"), ("moves.SHOT.title", "双发"),
+        [("name", "盗贼先锋"), ("moves.OPENING.title", "火把"), ("moves.TORCH.title", "火把"), ("moves.SHOT.title", "双发"),
          ("moves.RELOAD.title", "装填子弹")];
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()

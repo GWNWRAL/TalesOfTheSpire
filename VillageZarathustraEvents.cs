@@ -12,12 +12,12 @@ public sealed class VillageRopeDancer : VillageThreeChoiceEvent
 {
     protected override string SceneTitle => "走索人";
     protected override string Portrait => "rope_dancer";
-    protected override string Story => "两座钟楼之间拉着一根绳索。走索人走到一半，身后的小门忽然开了。一个戴着尖帽的小丑追上来，纵身从他头顶跃过。\n\n长杆砸在石板上。人群四散，只有你还站在走索人下方。";
-    protected override string FirstTitle => "接住他";
+    protected override string Story => "两座钟楼之间拉着一根绳索。走索人走到一半，身后的小门忽然开了。一个戴着尖帽的小丑追上来，纵身从她头顶跃过。\n\n绳索猛地一颤，走索人脚下一滑。人群四散，只有你还站在走索人下方。";
+    protected override string FirstTitle => "接住她";
     protected override string FirstDescription => "失去[gold]15点生命值[/gold]。从你的牌组中移除1张牌。";
     protected override string SecondTitle => "抢先拉开篷布";
     protected override string SecondDescription => "失去[gold]3点生命值[/gold]。获得[gold]21金币[/gold]。";
-    protected override string FirstEnding => "你和他一起摔进了卖布人的摊子。走索人缓过气来，指指你散落一地的牌。\n\n“我第一次上绳时，师父就让我把最碍事的东西丢下去。”";
+    protected override string FirstEnding => "你和她一起摔进了卖布人的摊子。走索人缓过气来，指指你散落一地的牌。\n\n“我第一次上绳时，师父就让我把最碍事的东西丢下去。”";
     protected override string SecondEnding => "几双手赶来帮你撑住篷布。走索人落在布中央，弹起半人高。摊主把今天的第一笔生意分给了你。";
     protected override string LeaveEnding => "你退进钟楼。隔着厚重的木门，你听见了第二声闷响。";
     protected override bool CanChooseFirst => Player.Creature.CurrentHp > 15 && Deck.Any(card => card.IsRemovable);
@@ -38,9 +38,9 @@ public sealed class VillageRopeDancer : VillageThreeChoiceEvent
         await Damage(3);
         await PlayerCmd.GainGold(21, Player);
     }
-    protected override string ThirdTitle => "向他学艺";
+    protected override string ThirdTitle => "向她学艺";
     protected override string ThirdDescription => "失去[gold]45金币[/gold]。将1张[gold]走钢索[/gold]加入你的牌组。";
-    protected override string ThirdEnding => "你在绳下张开双臂，走索人落在你肩上。等他能站稳了，便教你在两张长凳间走完第一趟。";
+    protected override string ThirdEnding => "你在绳下张开双臂，走索人落在你肩上。等她能站稳了，便教你在两张长凳间走完第一趟。";
     protected override bool CanChooseThird => Player.Gold >= 45;
     protected override IHoverTip[] ThirdTips => [.. HoverTipFactory.FromCardWithCardHoverTips<VillageTightrope>()];
 
